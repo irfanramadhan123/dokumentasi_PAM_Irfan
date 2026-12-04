@@ -1,0 +1,9 @@
+{
+  "laporan": [
+    { "id": 1, "judul": "Proyektor mati", "lokasi": "GKU 1 R201", "status": "Baru" },
+    { "id": 2, "judul": "AC mati", "lokasi": "GKU 2 R305", "status": "Diproses", "petugas": "Pak Joko" },
+    { "id": 3, "judul": "Keran bocor", "lokasi": "Perpustakaan", "status": "Selesai", "catatan": "Keran diganti" },
+    { "id": 4, "judul": "Lampu kelas padam", "lokasi": "GKU 1 R105", "status": "Baru" },
+    { "id": 5, "judul": "Wifi lambat", "lokasi": "Gedung E", "status": "Diproses", "petugas": "Bu Sari" }
+  ]
+}
