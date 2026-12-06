@@ -8,14 +8,11 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import com.itera.pam.p5.data.PenyimpananLaporan
+import com.itera.pam.p5.model.Laporan
 
 @Composable
-fun LayarDaftar(bukaDetail: (Int) -> Unit, bukaForm: () -> Unit) {
-    val daftar by PenyimpananLaporan.daftar.collectAsState()
+fun LayarDaftar(daftar: List<Laporan>, bukaDetail: (Int) -> Unit, bukaForm: () -> Unit) {
     Scaffold(
         floatingActionButton = {
             FloatingActionButton(onClick = bukaForm) {

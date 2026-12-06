@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 object PenyimpananLaporan {
-    private val _daftar = MutableStateFlow(contoh)
+    private val _daftar = MutableStateFlow(contoh)   // tiga laporan dari Modul 3
     val daftar: StateFlow<List<Laporan>> = _daftar.asStateFlow()
 
     fun tambah(judul: String, lokasi: String) = _daftar.update { lama ->

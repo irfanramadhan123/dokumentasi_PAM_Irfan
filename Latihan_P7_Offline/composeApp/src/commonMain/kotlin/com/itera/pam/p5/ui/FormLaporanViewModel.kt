@@ -2,18 +2,25 @@ package com.itera.pam.p5.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.itera.pam.p5.data.PenyimpananLaporan
+import com.itera.pam.p5.data.Sumber
+import com.itera.pam.p5.data.pesanUntuk
+import com.itera.pam.p5.model.Laporan
 import id.ac.itera.laporkampus.db.DrafQueries
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+fun FormLaporanUiState.keLaporan() = Laporan(0, judul, lokasi, null)
+
 @OptIn(FlowPreview::class)
-class FormLaporanViewModel(private val q: DrafQueries) : ViewModel() {
+class FormLaporanViewModel(
+    private val sumber: Sumber<Laporan>,
+    private val q: DrafQueries
+) : ViewModel() {
     private val _uiState = MutableStateFlow(FormLaporanUiState())
     val uiState = _uiState.asStateFlow()
 
@@ -35,13 +42,19 @@ class FormLaporanViewModel(private val q: DrafQueries) : ViewModel() {
         _uiState.update { it.copy(lokasi = teks) }
 
     fun kirim() {
-        if (!_uiState.value.bisaKirim) return
+        val s = _uiState.value
+        if (!s.bisaKirim) return
         viewModelScope.launch {
-            _uiState.update { it.copy(sedangMengirim = true) }
-            delay(800)                  // Modul 6: diganti panggilan server
-            PenyimpananLaporan.tambah(_uiState.value.judul, _uiState.value.lokasi)
-            q.hapusDraf()
-            _uiState.value = FormLaporanUiState(pesan = "Laporan terkirim")
+            _uiState.value = s.copy(sedangMengirim = true)
+            _uiState.value = try {
+                sumber.kirim(s.keLaporan())
+                q.hapusDraf()
+                FormLaporanUiState(pesan = "Laporan terkirim")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                s.copy(pesan = pesanUntuk(e))
+            }
         }
     }
 }

@@ -1,11 +1,10 @@
 package com.itera.pam.p5.nav
 
 import androidx.navigation.NavController
-import androidx.navigation.NavGraph.Companion.findStartDestination
 
 fun pindahTab(nav: NavController, rute: Any) {
     nav.navigate(rute) {
-        popUpTo(nav.graph.findStartDestination().id) {
+        popUpTo<RuteBeranda> {
             saveState = true
         }
         launchSingleTop = true

@@ -41,7 +41,6 @@ fun KartuLaporan(
     }
 }
 
-// Tiga cara memakai KartuLaporan
 @Composable
 fun LayarKartuLaporan() {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

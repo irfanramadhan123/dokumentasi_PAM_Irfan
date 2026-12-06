@@ -16,7 +16,7 @@ fun KolomTeksSalah(
     value: String,
     onValueChange: (String) -> Unit
 ) {
-    var teks by remember { mutableStateOf(value) }   // SALAH: state di dalam komponen
+    var teks by remember { mutableStateOf(value) }
     OutlinedTextField(
         value = teks,
         onValueChange = {

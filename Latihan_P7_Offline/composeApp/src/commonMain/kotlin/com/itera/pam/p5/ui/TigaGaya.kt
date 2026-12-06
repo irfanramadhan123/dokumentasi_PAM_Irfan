@@ -11,13 +11,10 @@ import androidx.compose.runtime.setValue
 
 @Composable
 fun TigaGaya() {
-    // Gaya 1: by (paling ringkas)
     var judul1 by remember { mutableStateOf("") }
 
-    // Gaya 2: .value
     val judul2 = remember { mutableStateOf("") }
 
-    // Gaya 3: destructuring (mirip React)
     val (judul3, setJudul3) = remember { mutableStateOf("") }
 
     Column {
